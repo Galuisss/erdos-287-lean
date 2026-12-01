@@ -1,0 +1,5 @@
+import Erdos287.ClassicalDI.SharedShort.Deletion.Generic.CrossQuotientArithmetic
+import Erdos287.TypeIIDeletions.QuotientOverlapArithmetic
+namespace Erdos287.ClassicalDI.SharedShort.Deletion.Generic
+export Erdos287.TypeIIDeletions (unit_intCast_mul_modulus_coprime quotient_overlap_residue modulus_le_endpoint_of_ne offdiagonal_residue_card)
+end Erdos287.ClassicalDI.SharedShort.Deletion.Generic

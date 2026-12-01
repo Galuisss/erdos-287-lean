@@ -1,0 +1,5 @@
+import Erdos287.ClassicalDI.SharedShort.Deletion.Generic.QuotientOverlapTail
+import Erdos287.TypeIIDeletions.OverlapNumerics
+namespace Erdos287.ClassicalDI.SharedShort.Deletion.Generic
+export Erdos287.TypeIIDeletions (small_error_le_overlap_eighth overlap_two_error_budget density_two_error_budget)
+end Erdos287.ClassicalDI.SharedShort.Deletion.Generic

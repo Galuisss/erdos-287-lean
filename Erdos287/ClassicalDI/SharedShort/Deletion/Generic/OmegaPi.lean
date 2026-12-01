@@ -1,0 +1,5 @@
+import Erdos287.ClassicalDI.SharedShort.Deletion.Generic.OmegaArithmetic
+import Erdos287.TypeIIDeletions.OmegaPi
+namespace Erdos287.ClassicalDI.SharedShort.Deletion.Generic
+export Erdos287.TypeIIDeletions (squarefreeLabelTuples largeOmegaLabelTuples squarefree_divisor_power_sum subtuple_coefficient_sum large_omega_tuple_coefficient_sum large_omega_subtuple_coefficient_sum)
+end Erdos287.ClassicalDI.SharedShort.Deletion.Generic

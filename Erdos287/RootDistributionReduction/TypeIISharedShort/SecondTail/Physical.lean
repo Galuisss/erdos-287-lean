@@ -1,0 +1,32 @@
+import Erdos287.RootDistributionReduction.GammaDispersion.PrimitiveDI.WellFactorable.NativePhysicalBlock
+import Erdos287.RootDistributionReduction.ModerateTypeI.FirstMellin.SecondPoisson.Tail.Trim
+
+namespace Erdos287.PairPrimeMoment
+
+noncomputable section
+
+open Finset
+open scoped Classical SchwartzMap FourierTransform
+
+attribute [local irreducible] sieveDimension M26 DICutoff.order
+
+theorem sharedShortPhysicalBlock_tail_M26 {N D C U V W : ℝ}
+    (hN : (M26 : ℝ) ^ (1 / 4 : ℝ) ≤ N)
+    (hD : 1 ≤ D) (hDN : D ≤ N) (hC : 1 ≤ C) (hCN : C ≤ N)
+    (hU : 1 ≤ U) (hUN : U ≤ N) (hV : 1 ≤ V) (hVN : V ≤ N)
+    (hW : 1 ≤ W) (hWN : W ≤ N)
+    (Us Vs : Finset ℕ+) (Ws : Finset ℤ) (Cs : Finset ℕ+)
+    (hUs : ∀ u ∈ Us, (u : ℝ) ≤ 2 * U) (hVs : ∀ v ∈ Vs, (v : ℝ) ≤ 2 * V)
+    (hWs : (Ws.card : ℝ) ≤ 2 * W) (B : ℕ+ → ℕ+ → ℤ → ℂ) :
+    ‖sharedShortPhysicalBlock (DICutoff.schwartzPhi DICutoff.order)
+        (DICutoff.schwartzPhi DICutoff.order) D C Us Vs Ws Cs B -
+      ∑ h ∈ DIPoisson.finiteFrequencies ⌊DITail.height N V C D⌋₊,
+        DIPoisson.blockFrequency (DICutoff.schwartzPhi DICutoff.order)
+          (DICutoff.schwartzPhi DICutoff.order) D C Us Vs Ws Cs B h‖ ≤
+      N ^ (-90 : ℝ) * Real.sqrt (DITail.coefficientMass Us Vs Ws B) := by
+  rw [sharedShortPhysicalBlock_eq_blockCount]
+  exact typeISecondTail_block_bound_M26 hN hD hDN hC hCN hU hUN hV hVN hW hWN
+    Us Vs Ws Cs hUs hVs hWs B
+
+end
+end Erdos287.PairPrimeMoment

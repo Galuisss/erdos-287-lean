@@ -1,0 +1,40 @@
+Source: lixiang90/chen_theorem, commit 11dcca8fc3ab340358503278c46d72aef072a6e7.
+Original directory: formal/ChenTheorem/Lemma9/LinearSieve/.
+License: Apache-2.0; see LICENSE.
+Changes: local namespace/imports; ContinuousTail imports mathlib directly; Lean compatibility.
+Modules:
+BuchstabAbelian.lean
+BuchstabFunction.lean
+BuchstabLaplace.lean
+BuchstabLaplaceEquation.lean
+BuchstabLaplaceEvaluation.lean
+ContinuousConvergence.lean
+ContinuousEndpoint.lean
+ContinuousErrorDecay.lean
+ContinuousErrorDerivative.lean
+ContinuousErrorRegularity.lean
+ContinuousErrors.lean
+ContinuousFunctions.lean
+ContinuousInitial.lean
+ContinuousMass.lean
+ContinuousPairing.lean
+ContinuousPartials.lean
+ContinuousTail.lean
+ContinuousTailDerivative.lean
+ContinuousTailMass.lean
+ContinuousTermDerivative.lean
+ContinuousTerms.lean
+ContinuousUpperSmooth.lean
+EulerGammaIntegral.lean
+ExponentialIntegral.lean
+InitialConstantCalibration.lean
+RosserDefect.lean
+DensityRatio.lean (finite splitting lemma)
+AbelTail.lean
+BuchstabMeasure.lean (finite identities)
+WeightedBuchstab.lean (finite weighted identities)
+DensityReal.lean (floor conversion; explicit local constants)
+BuchstabIntegral.lean (finite integration by parts)
+BuchstabError.lean (finite differentiated-density comparison)
+SieveParameter.lean
+BuchstabParameter.lean (parameter change of variables)

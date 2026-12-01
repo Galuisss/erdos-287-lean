@@ -1,0 +1,5 @@
+import Erdos287.ClassicalDI.SharedShort.Deletion.Generic.RootCount
+import Erdos287.TypeIIDeletions.RootProfiles
+namespace Erdos287.ClassicalDI.SharedShort.Deletion.Generic
+export Erdos287.TypeIIDeletions (affineRootProfile quotientRootProfile fixed_residue_projection_injective affineRootProfile_card quotientRootProfile_card affineRootProfile_squarefree_card)
+end Erdos287.ClassicalDI.SharedShort.Deletion.Generic

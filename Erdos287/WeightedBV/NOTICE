@@ -1,0 +1,3 @@
+DivisorMean.lean adapts the ordered-divisor and reciprocal-mean proofs from
+subfish-zhou/goldbach-lean, MathlibNt/AnalyticNumberTheory/LargeSieve/LiLiuPrereqFouvryDivisorMean.lean.
+The upstream repository is distributed under the Apache License 2.0.

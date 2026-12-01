@@ -1,0 +1,4 @@
+Source: https://github.com/lixiang90/chen_theorem
+Commit: 11dcca8fc3ab340358503278c46d72aef072a6e7
+The Basic, Rosser, and RosserWeights modules are included unchanged.
+See Lemma9/LinearSieve/LICENSE and Lemma9/LinearSieve/NOTICE.

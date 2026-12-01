@@ -1,0 +1,8 @@
+Project: GRH, compact edition
+Repository: https://github.com/lsernau/grh-lean
+Commit: 72fead102f663d5c7a407964a13dc0cf9d977207
+Source directory: grh-compact
+Upstream documentation: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/README.md
+Proof: Levent Alpöge, with Claude.
+Compact edition: Copyright 2026 Anthropic, PBC.
+Build configuration adapted for local vendoring.

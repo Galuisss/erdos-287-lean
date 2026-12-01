@@ -1,0 +1,84 @@
+import Erdos287.RootDistributionReduction.PoissonPlaneDerivatives
+import Erdos287.RootDistributionReduction.PlaneEllipticBound
+import Erdos287.RootDistributionReduction.FixedPoissonLogTest
+import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+
+namespace Erdos287.PairPrimeMoment
+
+noncomputable section
+
+open MeasureTheory Set
+open scoped SchwartzMap FourierTransform ContDiff LineDeriv
+
+attribute [local irreducible] sieveDimension M26 DICutoff.order
+
+theorem poissonPlane_controlMass_M26 {N a : ℝ}
+    (hN : (M26 : ℝ) ^ (1 / 4 : ℝ) ≤ N) (ha : |a| ≤ N ^ (2 * DITail.omega)) :
+    planeFourierControlMass (poissonPlaneSchwartz DICutoff.order a) ≤ N ^ (35 * DITail.omega) := by
+  have hN0 := pos_of_M26_quarter_le hN
+  let f := poissonPlaneSchwartz DICutoff.order a
+  have hs : tsupport (f : ℂ → ℂ) ⊆ Metric.closedBall (0 : ℂ) 6 :=
+    closure_minimal (poissonPlaneProfile_support_ball DICutoff.order a) Metric.isClosed_closedBall
+  have hc : tsupport (planeFourierControl f : ℂ → ℂ) ⊆ Metric.closedBall (0 : ℂ) 6 :=
+    (tsupport_planeFourierControl_subset f).trans hs
+  have hz (z : ℂ) (hz : z ∉ Metric.closedBall (0 : ℂ) 6) : ‖planeFourierControl f z‖ = 0 := by
+    have hh : planeFourierControl f z = 0 := by
+      by_contra hn
+      exact hz (hc (subset_tsupport _ hn))
+    rw [hh, norm_zero]
+  have hp (z : ℂ) (hz : z ∈ Metric.closedBall (0 : ℂ) 6) :
+      ‖planeFourierControl f z‖ ≤ 32 * N ^ (34 * DITail.omega) :=
+    norm_planeFourierControl_le f z (fun j hj ↦ poissonPlaneProfile_derivative_bound_M26 hN ha
+      (by simpa only [Metric.mem_closedBall, dist_zero_right] using hz) hj)
+  change (∫ z : ℂ, ‖planeFourierControl f z‖) ≤ _
+  rw [← setIntegral_eq_integral_of_forall_compl_eq_zero hz]
+  calc
+    _ ≤ ∫ _z in Metric.closedBall (0 : ℂ) 6, 32 * N ^ (34 * DITail.omega) := by
+      apply setIntegral_mono_on (planeFourierControl f).integrable.norm.integrableOn
+        (integrableOn_const (isCompact_closedBall (0 : ℂ) 6).measure_ne_top)
+        Metric.isClosed_closedBall.measurableSet hp
+    _ = (36 * Real.pi) * (32 * N ^ (34 * DITail.omega)) := by
+      simp only [integral_const, Measure.real, Measure.restrict_apply_univ,
+        Complex.volume_closedBall, ENNReal.toReal_mul, ENNReal.toReal_pow, ENNReal.toReal_ofReal (by norm_num : (0 : ℝ) ≤ 6),
+        ENNReal.coe_toReal, NNReal.coe_real_pi, smul_eq_mul]
+      ring
+    _ ≤ 4608 * N ^ (34 * DITail.omega) := by
+      have hh := mul_le_mul_of_nonneg_right Real.pi_lt_four.le
+        (show 0 ≤ 1152 * N ^ (34 * DITail.omega) by positivity)
+      nlinarith only [hh]
+    _ ≤ N ^ DITail.omega * N ^ (34 * DITail.omega) :=
+      mul_le_mul_of_nonneg_right ((by norm_num : (4608 : ℝ) ≤ 10 ^ 256).trans
+        (fixed_plane_derivative_constant_M26 hN)) (by positivity)
+    _ = _ := by rw [← Real.rpow_add hN0]; congr 1; ring
+
+theorem poissonPlane_weighted_l1_M26 {N a : ℝ}
+    (hN : (M26 : ℝ) ^ (1 / 4 : ℝ) ≤ N) (ha : |a| ≤ N ^ (2 * DITail.omega)) :
+    (∫ ξ : ℂ, (1 + |ξ.re|) ^ (6 : ℕ) * ‖poissonPlaneDensity DICutoff.order a ξ‖) ≤
+      N ^ (36 * DITail.omega) := by
+  have hN0 := pos_of_M26_quarter_le hN
+  apply (planeFourier_weighted_l1 (poissonPlaneSchwartz DICutoff.order a)).trans
+  calc
+    _ ≤ 128 * N ^ (35 * DITail.omega) :=
+      mul_le_mul_of_nonneg_left (poissonPlane_controlMass_M26 hN ha) (by norm_num)
+    _ ≤ N ^ DITail.omega * N ^ (35 * DITail.omega) :=
+      mul_le_mul_of_nonneg_right ((by norm_num : (128 : ℝ) ≤ 10 ^ 256).trans
+        (fixed_plane_derivative_constant_M26 hN)) (by positivity)
+    _ = _ := by rw [← Real.rpow_add hN0]; congr 1; ring
+
+/-- The complete actual Fourier coefficient mass pays every six-derivative
+source modulation simultaneously. -/
+theorem poissonPlane_source_budget_M26 {N a : ℝ}
+    (hN : (M26 : ℝ) ^ (1 / 4 : ℝ) ≤ N) (ha : |a| ≤ N ^ (2 * DITail.omega)) :
+    (∫ ξ : ℂ, N ^ (4 * DITail.omega) * (1 + |ξ.re|) ^ (6 : ℕ) *
+      ‖poissonPlaneDensity DICutoff.order a ξ‖) ≤ N ^ (40 * DITail.omega) := by
+  have hN0 := pos_of_M26_quarter_le hN
+  simp_rw [mul_assoc]
+  rw [integral_const_mul]
+  apply (mul_le_mul_of_nonneg_left (poissonPlane_weighted_l1_M26 hN ha) (by positivity)).trans_eq
+  rw [← Real.rpow_add hN0]
+  congr 1
+  ring
+
+end
+
+end Erdos287.PairPrimeMoment

@@ -1,0 +1,5 @@
+import Erdos287.ClassicalDI.SharedShort.Deletion.Generic.MergedRootCount
+import Erdos287.TypeIIDeletions.AffineOverlapArithmetic
+namespace Erdos287.ClassicalDI.SharedShort.Deletion.Generic
+export Erdos287.TypeIIDeletions (affine_product_zero_mod affine_product_coprime affine_overlap_coprime_modulus)
+end Erdos287.ClassicalDI.SharedShort.Deletion.Generic

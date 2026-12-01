@@ -1,0 +1,5 @@
+import Erdos287.ClassicalDI.SharedShort.Deletion.Generic.CrossClassCount
+import Erdos287.TypeIIDeletions.CrossAffineArithmetic
+namespace Erdos287.ClassicalDI.SharedShort.Deletion.Generic
+export Erdos287.TypeIIDeletions (cross_affine_u_modEq)
+end Erdos287.ClassicalDI.SharedShort.Deletion.Generic

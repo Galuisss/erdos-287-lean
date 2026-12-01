@@ -1,0 +1,5 @@
+Adapted from ChenTheorem/Analysis/PNT/EulerMaclaurin.lean and IEANTN/Mertens.lean
+in lixiang90/chen_theorem, commit 11dcca8fc3ab340358503278c46d72aef072a6e7.
+Original source: PrimeNumberTheoremAnd, commit c6c73610b406689c4b58325cbe1342ecca25d755.
+License: Apache-2.0; see LICENSE.PNT.
+Changes: local imports; enclosing Erdos287.MertensProof namespace; Lean compatibility.

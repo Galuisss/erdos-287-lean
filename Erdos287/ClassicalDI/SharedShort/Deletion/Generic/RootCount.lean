@@ -1,0 +1,5 @@
+import Erdos287.ClassicalDI.SharedShort.Deletion.Generic.LabelProduct
+import Erdos287.TypeIIDeletions.RootCount
+namespace Erdos287.ClassicalDI.SharedShort.Deletion.Generic
+export Erdos287.TypeIIDeletions (unitAffineRoots unitAffineRoots_prime_card zmod_prime_coordinates_injective unitAffineRoots_reduce unitAffineRoots_squarefree_card)
+end Erdos287.ClassicalDI.SharedShort.Deletion.Generic

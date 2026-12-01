@@ -1,0 +1,4 @@
+Adapted from subfish-zhou/goldbach-lean, commit 9d4c3a4010d42aedd9e7231bf94386019cfffccc.
+Source: MathlibNt/SieveTheory/Selberg/TruncatedOptimalWeights.lean.
+License: Apache-2.0; see LICENSE.
+Changes: local Erdos287 namespaces and Lean compatibility.

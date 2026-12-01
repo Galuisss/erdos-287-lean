@@ -1,0 +1,23 @@
+TauCeti Hecke material
+Source revision: eae3d0281f10c1d28b98a69ddeecec5e0144efb2
+License: Apache-2.0 (LICENSE.TauCeti)
+
+TauCeti/NumberTheory/HeckeRing/Basic.lean
+Copyright (c) 2024 Chris Birkbeck. All rights reserved.
+Authors: Chris Birkbeck
+
+TauCeti/NumberTheory/HeckeRing/GL2/Gamma0/Diagonal/PrimeCosets.lean
+TauCeti/NumberTheory/HeckeRing/GL2/Gamma0/UpperTriFactorization.lean
+TauCeti/NumberTheory/ModularForms/HeckeSlash/Independence.lean
+TauCeti/NumberTheory/ModularForms/HeckeSlash/Composition.lean
+TauCeti/Data/ZMod/FinEquiv.lean
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Authors: The Tau Ceti contributors
+
+TauCeti/NumberTheory/HeckeRing/GL2/Gamma1/CoprimeCosets.lean
+TauCeti/NumberTheory/HeckeRing/GL2/Gamma1/UpperTriCosets.lean
+Copyright (c) 2026 Chris Birkbeck. All rights reserved.
+Authors: Chris Birkbeck, Claude
+
+Adaptation: Lean 4.35 and the original Erdős 287 determinant-one real groups,
+effective congruence quotients, quotientArea traces and native L² correspondences.

@@ -1,0 +1,189 @@
+import Erdos287.SpectralProbe.ExchangeBudget.Pointwise
+import Erdos287.SpectralProbe.ExchangeBudget.Levels
+
+namespace Erdos287.SpectralProbe.ExchangeBudget
+
+noncomputable section
+
+open MeasureTheory Set Filter MaassPoincare KuznetsovRadial SpectralResolution BesselTransform
+open scoped Topology ComplexConjugate
+
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2000000
+
+def sourceSpectralError {Y : ℝ} (hY : 1 ≤ Y) (L U : ℝ) (I : Finset ℤ) (a : ℤ → ℂ)
+    (hn0 : ∀ n ∈ I, n ≠ 0) : ℂ :=
+  ∑ l ∈ positiveLevelRange ⌊9 * L⌋₊, levelLogWeight (Real.log ((l : ℝ) / L)) *
+    spectralError (sourceLogTest Y hY) hY l U I a a hn0
+
+def exchangeSpectralIntegrand {Y : ℝ} (hY : 1 ≤ Y) (L P U : ℝ) (I : Finset ℤ)
+    (a : ℤ → ℂ) (hn0 : ∀ n ∈ I, n ≠ 0) (s : ℝ) : ℂ :=
+  levelFourierDensity s * ∑ c ∈ sourceExchangeLevels L P Y, levelMellinPhase Y L c s *
+    spectralError ((sourceLogTest Y hY).mellinTwist s) hY c U I
+      (spectralTwist a (-s / 2)) (spectralTwist a (s / 2)) hn0
+
+def exchangeSpectralError {Y : ℝ} (hY : 1 ≤ Y) (L P U : ℝ) (I : Finset ℤ)
+    (a : ℤ → ℂ) (hn0 : ∀ n ∈ I, n ≠ 0) : ℂ :=
+  ∫ s : ℝ, exchangeSpectralIntegrand hY L P U I a hn0 s
+
+lemma norm_sourceSpectralError_le {L P Y : ℝ} (hL : 0 < L) (hP : 0 < P) (hY : 1 ≤ Y)
+    (U : ℝ) (I : Finset ℤ) (a : ℤ → ℂ) (hn : ∀ n ∈ I, 0 < n)
+    (hnP : ∀ n ∈ I, (n.natAbs : ℝ) ≤ 2 * P) :
+    ‖sourceSpectralError hY L U I a (fun n hnI => (hn n hnI).ne')‖ ≤
+      1000000000000000 * Real.exp 301200 * (1 + Real.log (2 * Y)) *
+        (L + P) * coefficientMass I a := by
+  classical
+  let A := coefficientMass I a
+  let B := 2 * Real.exp 301200 * (1 + Real.log (2 * Y)) * 10000000000000 * A
+  have hA : 0 ≤ A := coefficientMass_nonneg I a
+  have hl : 0 ≤ 1 + Real.log (2 * Y) := by
+    have := Real.log_nonneg (by linarith : (1 : ℝ) ≤ 2 * Y)
+    linarith
+  have hB : 0 ≤ B := by dsimp [B]; positivity
+  have hp (l : ℕ+) :
+      ‖spectralError (sourceLogTest Y hY) hY l U I a a (fun n hnI => (hn n hnI).ne')‖ ≤
+        B * (1 + P / (l : ℝ)) := by
+    have hh := norm_spectralError_le (sourceLogTest Y hY) hY l U I a a hP hn hnP hA rfl rfl
+    have hD := sourceLogTest_derivativeBudget Y hY
+    have hl0 : (0 : ℝ) < l := by exact_mod_cast l.pos
+    apply hh.trans
+    change _ ≤ B * (1 + P / (l : ℕ))
+    dsimp [B]
+    calc
+      _ ≤ 2 * Real.exp 301200 * (1 + Real.log (2 * Y)) * 10000000000000 *
+          (1 + P / (l : ℕ)) * A := by gcongr
+      _ = _ := by ring
+  unfold sourceSpectralError
+  calc
+    _ ≤ ∑ l ∈ positiveLevelRange ⌊9 * L⌋₊,
+        ‖levelLogWeight (Real.log ((l : ℝ) / L)) *
+          spectralError (sourceLogTest Y hY) hY l U I a a _‖ := norm_sum_le _ _
+    _ ≤ ∑ l ∈ positiveLevelRange ⌊9 * L⌋₊,
+        B * (‖levelLogWeight (Real.log ((l : ℝ) / L))‖ * (1 + P / (l : ℝ))) := by
+      apply Finset.sum_le_sum
+      intro l hlI
+      rw [norm_mul]
+      exact (mul_le_mul_of_nonneg_left (hp l) (norm_nonneg _)).trans_eq (by ring)
+    _ = B * ∑ l ∈ positiveLevelRange ⌊9 * L⌋₊,
+        ‖levelLogWeight (Real.log ((l : ℝ) / L))‖ * (1 + P / (l : ℝ)) := by rw [Finset.mul_sum]
+    _ ≤ B * (27 * (L + P)) := mul_le_mul_of_nonneg_left (source_level_factor_sum_le hL hP.le) hB
+    _ ≤ _ := by
+      have hbase : 0 ≤ Real.exp 301200 * (1 + Real.log (2 * Y)) * (L + P) * A := by positivity
+      dsimp [B, A] at *
+      nlinarith
+
+lemma stronglyMeasurable_exchangeSpectralIntegrand {Y : ℝ} (hY : 1 ≤ Y) (L P U : ℝ)
+    (I : Finset ℤ) (a : ℤ → ℂ) (hn0 : ∀ n ∈ I, n ≠ 0) :
+    StronglyMeasurable (exchangeSpectralIntegrand hY L P U I a hn0) := by
+  classical
+  have ha : ∀ n ∈ I, Continuous (fun s : ℝ => spectralTwist a (-s / 2) n) := by
+    intro n _
+    unfold spectralTwist
+    fun_prop
+  have hb : ∀ n ∈ I, Continuous (fun s : ℝ => spectralTwist a (s / 2) n) := by
+    intro n _
+    unfold spectralTwist
+    fun_prop
+  unfold exchangeSpectralIntegrand
+  apply levelFourierDensity_continuous.stronglyMeasurable.mul
+  apply Finset.stronglyMeasurable_fun_sum
+  intro c hc
+  have hphase : Continuous (fun s : ℝ => levelMellinPhase Y L c s) := by
+    unfold levelMellinPhase
+    fun_prop
+  apply hphase.stronglyMeasurable.mul
+  letI : NeZero (c : ℕ) := ⟨c.pos.ne'⟩
+  exact (stronglyMeasurable_regularPairing_mellinTwist (sourceLogTest Y hY) hY c.pos U I
+    _ _ hn0 (fun n hn => Complex.continuous_conj.comp (ha n hn))
+      (fun n hn => Complex.continuous_conj.comp (hb n hn))).add
+    ((measurable_holomorphicPairing_mellinTwist (sourceLogTest Y hY)
+      (c : ℕ) I _ _ ha hb).stronglyMeasurable)
+
+lemma norm_exchangeSpectralIntegrand_le {L P Y : ℝ} (hL : 0 < L) (hP : 0 < P) (hY : 1 ≤ Y)
+    (U : ℝ) (I : Finset ℤ) (a : ℤ → ℂ) (hn : ∀ n ∈ I, 0 < n)
+    (hnP : ∀ n ∈ I, (n.natAbs : ℝ) ≤ 2 * P) (s : ℝ) :
+    ‖exchangeSpectralIntegrand hY L P U I a (fun n hnI => (hn n hnI).ne') s‖ ≤
+      (10000000000000000000000 * Real.exp 301200 * (1 + Real.log (2 * Y)) *
+        (P * Y / L + P) * coefficientMass I a) * ((1 + |s|) ^ 6 * ‖levelFourierDensity s‖) := by
+  classical
+  let A := coefficientMass I a
+  let B := 2 * Real.exp 301200 * (1 + Real.log (2 * Y)) *
+    10000000000000000 * (1 + |s|) ^ 6 * A
+  have hA : 0 ≤ A := coefficientMass_nonneg I a
+  have hY0 : 0 < Y := lt_of_lt_of_le zero_lt_one hY
+  have hl : 0 ≤ 1 + Real.log (2 * Y) := by
+    have := Real.log_nonneg (by linarith : (1 : ℝ) ≤ 2 * Y)
+    linarith
+  have hB : 0 ≤ B := by dsimp [B]; positivity
+  have hp (c : ℕ+) : ‖spectralError ((sourceLogTest Y hY).mellinTwist s) hY c U I
+      (spectralTwist a (-s / 2)) (spectralTwist a (s / 2)) (fun n hnI => (hn n hnI).ne')‖ ≤
+        B * (1 + P / (c : ℝ)) := by
+    have hh := norm_spectralError_le ((sourceLogTest Y hY).mellinTwist s) hY c U I
+      (spectralTwist a (-s / 2)) (spectralTwist a (s / 2)) hP hn hnP hA
+      (coefficientMass_twist I a _) (coefficientMass_twist I a _)
+    have hD := sourceLogTest_twist_budget Y hY s
+    have hc0 : (0 : ℝ) < c := by exact_mod_cast c.pos
+    apply hh.trans
+    change _ ≤ B * (1 + P / (c : ℕ))
+    dsimp [B]
+    calc
+      _ ≤ 2 * Real.exp 301200 * (1 + Real.log (2 * Y)) *
+          (10000000000000000 * (1 + |s|) ^ 6) * (1 + P / (c : ℕ)) * A := by gcongr
+      _ = _ := by ring
+  unfold exchangeSpectralIntegrand
+  rw [norm_mul]
+  calc
+    _ ≤ ‖levelFourierDensity s‖ * ∑ c ∈ sourceExchangeLevels L P Y,
+        ‖levelMellinPhase Y L c s * spectralError ((sourceLogTest Y hY).mellinTwist s) hY c U I
+          (spectralTwist a (-s / 2)) (spectralTwist a (s / 2)) _‖ :=
+      mul_le_mul_of_nonneg_left (norm_sum_le _ _) (norm_nonneg _)
+    _ ≤ ‖levelFourierDensity s‖ * ∑ c ∈ sourceExchangeLevels L P Y, B * (1 + P / (c : ℝ)) := by
+      apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
+      apply Finset.sum_le_sum
+      intro c hc
+      simpa only [norm_mul, levelMellinPhase_norm, one_mul] using hp c
+    _ = ‖levelFourierDensity s‖ * (B * ∑ c ∈ sourceExchangeLevels L P Y, (1 + P / (c : ℝ))) := by
+      simp only [Finset.mul_sum]
+    _ ≤ ‖levelFourierDensity s‖ * (B * (100000 * (P * Y / L + P))) :=
+      mul_le_mul_of_nonneg_left
+        (mul_le_mul_of_nonneg_left (exchange_level_factor_sum_le hL hP hY0) hB) (norm_nonneg _)
+    _ ≤ _ := by
+      dsimp [B, A]
+      have hbase : 0 ≤ Real.exp 301200 * (1 + Real.log (2 * Y)) *
+          (P * Y / L + P) * coefficientMass I a * ((1 + |s|) ^ 6 * ‖levelFourierDensity s‖) := by positivity
+      nlinarith
+
+theorem exchangeSpectralIntegrand_integrable {L P Y : ℝ} (hL : 0 < L) (hP : 0 < P) (hY : 1 ≤ Y)
+    (U : ℝ) (I : Finset ℤ) (a : ℤ → ℂ) (hn : ∀ n ∈ I, 0 < n)
+    (hnP : ∀ n ∈ I, (n.natAbs : ℝ) ≤ 2 * P) :
+    Integrable (exchangeSpectralIntegrand hY L P U I a (fun n hnI => (hn n hnI).ne')) := by
+  apply (levelFourierDensity_sixth_integrable.const_mul
+    (10000000000000000000000 * Real.exp 301200 * (1 + Real.log (2 * Y)) *
+      (P * Y / L + P) * coefficientMass I a)).mono'
+    (stronglyMeasurable_exchangeSpectralIntegrand hY L P U I a _).aestronglyMeasurable
+  exact Eventually.of_forall (norm_exchangeSpectralIntegrand_le hL hP hY U I a hn hnP)
+
+theorem integral_norm_exchangeSpectralIntegrand_le {L P Y : ℝ}
+    (hL : 0 < L) (hP : 0 < P) (hY : 1 ≤ Y) (U : ℝ) (I : Finset ℤ) (a : ℤ → ℂ)
+    (hn : ∀ n ∈ I, 0 < n) (hnP : ∀ n ∈ I, (n.natAbs : ℝ) ≤ 2 * P) :
+    (∫ s : ℝ, ‖exchangeSpectralIntegrand hY L P U I a (fun n hnI => (hn n hnI).ne') s‖) ≤
+      10000000000000000000000000000000000000000000000000000 * Real.exp 301200 *
+        (1 + Real.log (2 * Y)) * (P * Y / L + P) * coefficientMass I a := by
+  let B := 10000000000000000000000 * Real.exp 301200 * (1 + Real.log (2 * Y)) *
+    (P * Y / L + P) * coefficientMass I a
+  have hl : 0 ≤ 1 + Real.log (2 * Y) := by
+    have := Real.log_nonneg (by linarith : (1 : ℝ) ≤ 2 * Y)
+    linarith
+  have hB : 0 ≤ B := by dsimp [B]; exact mul_nonneg (by positivity) (coefficientMass_nonneg I a)
+  calc
+    _ ≤ ∫ s : ℝ, B * ((1 + |s|) ^ 6 * ‖levelFourierDensity s‖) :=
+      integral_mono (exchangeSpectralIntegrand_integrable hL hP hY U I a hn hnP).norm
+        (levelFourierDensity_sixth_integrable.const_mul B)
+        (norm_exchangeSpectralIntegrand_le hL hP hY U I a hn hnP)
+    _ = B * ∫ s : ℝ, (1 + |s|) ^ 6 * ‖levelFourierDensity s‖ := integral_const_mul _ _
+    _ ≤ B * 1000000000000000000000000000000 :=
+      mul_le_mul_of_nonneg_left levelFourierDensity_sixth_moment_le hB
+    _ = _ := by dsimp [B]; ring
+
+end
+end Erdos287.SpectralProbe.ExchangeBudget

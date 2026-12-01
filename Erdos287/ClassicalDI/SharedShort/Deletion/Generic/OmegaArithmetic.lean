@@ -1,0 +1,5 @@
+import Erdos287.ClassicalDI.SharedShort.Deletion.Generic.Domain
+import Erdos287.TypeIIDeletions.OmegaArithmetic
+namespace Erdos287.ClassicalDI.SharedShort.Deletion.Generic
+export Erdos287.TypeIIDeletions (omega two_pow_omega_le_divisors exp_omega_le_divisor_sq squarefreeDivisors largeOmegaDivisors divisor_coefficient_sum large_omega_coefficient_sum)
+end Erdos287.ClassicalDI.SharedShort.Deletion.Generic
